@@ -36,7 +36,7 @@ namespace test.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult>Create(DashboardViewModel model)
         {
-            if (!ModelState.IsValid)
+            if (ModelState.IsValid && model.NewSupscription is not null)
             {
                 _context.SubScriptitems.Add(model.NewSupscription);
                 await _context.SaveChangesAsync();

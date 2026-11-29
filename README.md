@@ -17,18 +17,18 @@ Subscription & Bill Radar is an ASP.NET Core MVC web application for tracking re
 - .NET 10
 - ASP.NET Core MVC with Razor views
 - Entity Framework Core 10
-- SQL Server
+- SQL Server 2025
 - Bootstrap
 
 ## Prerequisites
 
 - .NET 10 SDK
-- SQL Server or SQL Server Express/Developer
+- SQL Server (local instance or a free MSSQL database on MonsterASP.NET)
 - Visual Studio 2026 or another .NET-compatible IDE
 
 
 
-   Update the server name, database name, and authentication settings to match the local SQL Server installation.
+   Set the `ConnectionStrings__DefaultConnection` environment variable to your SQL Server connection string (see [DEPLOY.md](DEPLOY.md)). The app applies migrations automatically at startup.
 
 3. Apply the existing Entity Framework Core migrations:
 
@@ -64,6 +64,10 @@ Views/             Razor views
 Migrations/        Entity Framework Core migrations
 wwwroot/           CSS, JavaScript, and frontend libraries
 ```
+
+## Deployment
+
+See [DEPLOY.md](DEPLOY.md) for a step-by-step guide to deploying to MonsterASP.NET from GitHub with a free MSSQL database.
 
 ## Build
 

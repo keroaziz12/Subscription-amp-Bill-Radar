@@ -1,30 +1,43 @@
-using test.Date;
 using Microsoft.EntityFrameworkCore;
+using test.Date;
 
 namespace test
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
             builder.Services.AddDbContext<AppDbcontext>(
-                Options => Options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
+                options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-                );
-
-            
-
-            // Add services to the container.
             builder.Services.AddControllersWithViews();
 
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
+            // Apply migrations on startup so a fresh hosted database is ready automatically.
+            using (var scope = app.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<AppDbcontext>();
+                for (var attempt = 1; ; attempt++)
+                {
+                    try
+                    {
+                        db.Database.Migrate();
+                        break;
+                    }
+                    catch (Exception) when (attempt < 6)
+                    {
+                        // Give the database a few seconds if it is still starting.
+                        await Task.Delay(TimeSpan.FromSeconds(3));
+                    }
+                }
+            }
+
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
 

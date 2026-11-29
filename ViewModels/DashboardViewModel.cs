@@ -10,7 +10,7 @@ namespace test.ViewModels
         public int ActiveSubscriptionsCount { get; set; }
 
         public SubScriptitem? NextDueSupscribtion { get; set; }
-        public SubScriptitem NewSupscription { get; set; }
-        public List<SubScriptitem> Supscriptions { get;  set; }
+        public SubScriptitem NewSupscription { get; set; } = new();
+        public List<SubScriptitem> Supscriptions { get;  set; } = new();
     }
 }
