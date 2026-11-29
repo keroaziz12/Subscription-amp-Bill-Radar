@@ -14,10 +14,10 @@
 الكونيكشن الحالي موجود في `appsettings.json`:
 
 ```json
-"DefaultConnection": "Server=db76684.databaseasp.net; Database=db76684; User Id=db76684; Password=********; Encrypt=False; MultipleActiveResultSets=True;"
+"DefaultConnection": "Server=db83782.databaseasp.net; Database=db83782; User Id=db83782; Password=oH_3=2XaxP+8; Encrypt=False; MultipleActiveResultSets=True;"
 ```
 
-**مهم:** بدّل `********` بالباسورد الحقيقي قبل الـ commit، وإلا التطبيق مش هيقدر يتصل بقاعدة البيانات.
+**تنبيه أمني:** الباسورد ظاهر في الملف والمستودع عام. يفضّل بعد النشر تنقله لمتغير بيئة (أو تبدّل الباسورد) عشان ما يفضلش متاح للكل.
 
 لو عايز الباسورد ما يروحش GitHub، اعمل override في الـ Control Panel:
 1. افتح الموقع من **Websites** → **Scripting** → **Environment variables**.
