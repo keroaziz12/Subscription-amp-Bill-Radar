@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Subscription &amp; Bill Radar</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+            /* تحسين ألوان الكروت والجدول في الوضع الليلي */
+            [data-bs-theme="dark"] body {
+                background-color: #0b1120;
+                color: #e2e8f0;
+            }
+
+            [data-bs-theme="dark"] .stat-card,
+            [data-bs-theme="dark"] .panel-card,
+            [data-bs-theme="dark"] .card {
+                background-color: #111827;
+                border-color: #1f2937;
+                color: #f1f5f9;
+            }
+
+            [data-bs-theme="dark"] .table-light {
+                --bs-table-bg: #1e293b;
+                --bs-table-color: #e2e8f0;
+            }
+
+            [data-bs-theme="dark"] .text-dark {
+                color: #f8fafc !important;
+            }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar border-bottom shadow-sm py-3 mb-3 bg-body-tertiary">
+            <div class="container d-flex justify-content-between align-items-center">
+                <a class="navbar-brand fw-bold m-0 fs-5" asp-area="" asp-controller="SupScriptions" asp-action="Index">
+                    Subscription &amp; Bill Radar
+                </a>
+
+                <button id="themeToggle" type="button" class="btn btn-outline-secondary btn-sm px-3 rounded-pill fw-semibold">
+                    dark mode
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container flex-grow-1">
+        <main role="main" class="pb-4">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted py-3 mt-auto bg-body-tertiary">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small">
+            <span>&copy; @DateTime.Now.Year - Subscription &amp; Bill Radar</span>
+            <span>Created by keroles Aziz2026</span>
+            <span>متابعة الاشتراكات والفواتير الدورية</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+            (function () {
+                const htmlEl = document.documentElement;
+                const toggleBtn = document.getElementById("themeToggle");
+
+                function applyTheme(theme) {
+                    htmlEl.setAttribute("data-bs-theme", theme);
+                    localStorage.setItem("radar-theme", theme);
+                    if (toggleBtn) {
+                        toggleBtn.textContent = theme === "dark" ? "light mode " : "dark mode ";
+                    }
+                }
+
+                const savedTheme = localStorage.getItem("radar-theme") || "light";
+                applyTheme(savedTheme);
+
+                if (toggleBtn) {
+                    toggleBtn.addEventListener("click", function () {
+                        const current = htmlEl.getAttribute("data-bs-theme");
+                        applyTheme(current === "dark" ? "light" : "dark");
+                    });
+                }
+            })();
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
